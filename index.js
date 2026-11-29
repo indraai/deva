@@ -1320,7 +1320,7 @@ class Deva {
 	params: none
 	describe: 
 		The stop() function initiates the egress stop aspect of the Invoke 
-		Recursion Framework.
+		Recursion Framework. Unloads any children Devas in reverse load order.
 	***************/
 	stop() {
 		if (!this._active) return Promise.resolve(this._messages.offline); // check for active status
@@ -1329,10 +1329,12 @@ class Deva {
 		let data;    
 		return new Promise(async (resolve, reject) => {
 			try {
-				// stop the child Devas first so none are left running when the parent closes. ready() loads them last.
+				// stop the child Devas in reverse load order.
 				this.state('loop', `${key}:devas:${id.uid}`);
-				for (const deva in this.devas) await this.devas[deva].stop();
-			
+				for (const deva of Object.keys(this.devas).reverse()) {
+					await this.devas[deva].stop();
+				}
+
 				this.state('set', `${key}:agent:${id.uid}`); // state stop agent
 				const agentData = this.agent();
 				const agent = agentData.sha256; // get the current agent
