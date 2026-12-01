@@ -7,6 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {build, client, agent} from './_deva.js';
+import config from '../../_data/index.js';
 
 const TIERS = ['md5', 'sha256', 'sha512'];
 const CHAIN = ['stop', 'close', 'leave', 'exit', 'shutdown'];
@@ -74,7 +75,28 @@ test('after stop the Deva is offline and its cleared features are reset', async 
 	for (const item of ['_license', '_security', '_support', '_services', '_systems', 'events']) {
 		assert.equal(deva[item], false, `${item} cleared`);
 	}
-	assert.deepEqual(deva._config, {}, '_config reset to its default');	
+	assert.deepEqual(deva._config, {hashes: config.hashes, ready_hash: config.ready_hash, timeout: config.timeout, hash: {}}, '_config reset to its defaults');
+});
+
+test('a late err() after stop stamps without throwing', async () => {
+	const deva = build();
+	await deva.init(fresh());
+	await deva.stop();
+	const late = new Error('late');
+	await assert.rejects(
+		Promise.resolve().then(() => deva.err(late)),
+		late,
+		'late err() stamps and rejects with the original error'
+	);
+	await deva.init(fresh());
+	await deva.stop();
+	assert.deepEqual(deva._config.hashes, TIERS, '_config.hashes equals the defaults after a second stop');
+	const late2 = new Error('late again');
+	await assert.rejects(
+		Promise.resolve().then(() => deva.err(late2)),
+		late2,
+		'late err() still stamps after a second stop'
+	);
 });
 
 test('a pending ask at shutdown answers offline and leaves nothing behind', async () => {

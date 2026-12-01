@@ -365,6 +365,7 @@ class Deva {
 		this.action('talk', `${this._events[key]}:${data.id.uid}`); // action talk for the event.
 		this.talk(this._events[key], this.lib.copy(data)); // talk the complete event
 
+		// Clear the variables based on the config invoke key value. 
 		if (clear) {
 			this.state('loop', `${key}:clear:${data.id.uid}`);
 			for (let item in clear) {
@@ -372,7 +373,17 @@ class Deva {
 					this._removeListeners(); 
 					continue; // keep the listener definitions for a restart
 				} 
+				
+				// set to this item and copy the value into the item.
 				this[item] = this.lib.copy(clear[item]);
+				
+				// if item is _config then rebuild the _config data.
+				if (item === '_config') {
+					this._config.hashes = config.hashes; // restore the hashes array for stamping.
+					this._config.ready_hash = config.ready_hash; // restore the items to hash at ready.
+					this._config.timeout = {...config.timeout}; // restore the timeout defaults.
+					this._config.hash = {}; // restore the empty config hash.
+				}
 			}      
 		}
 
