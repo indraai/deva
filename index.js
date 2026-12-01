@@ -18,8 +18,8 @@ class Deva {
 		this._id = opts.id || randomUUID(); // the unique id assigned to the agent at load
 		this._info = opts.info || false; // the deva information from the package file.
 		this._config = opts.config || {}; // local Config Object
-		this._config.hashes = config.hashes; // set hashes array from config for stamping.
-		this._config.ready_hash = config.ready_hash; // items to hash at ready
+		this._config.hashes = [...config.hashes]; // set hashes array from config for stamping.
+		this._config.ready_hash = [...config.ready_hash]; // items to hash at ready
 		this._config.timeout = {...config.timeout, ...this._config.timeout}; // add timeout values to _config.
 		this._config.hash = this._config.hash || {}; // set the default config hash
 		
@@ -379,8 +379,8 @@ class Deva {
 				
 				// if item is _config then rebuild the _config data.
 				if (item === '_config') {
-					this._config.hashes = config.hashes; // restore the hashes array for stamping.
-					this._config.ready_hash = config.ready_hash; // restore the items to hash at ready.
+					this._config.hashes = [...config.hashes]; // restore the hashes array for stamping.
+					this._config.ready_hash = [...config.ready_hash]; // restore the items to hash at ready.
 					this._config.timeout = {...config.timeout}; // restore the timeout defaults.
 					this._config.hash = {}; // restore the empty config hash.
 				}
@@ -1091,9 +1091,9 @@ class Deva {
 
 			// a stopped Deva restarts: shutdown resets events, listeners and _config, so put the defaults back.
 			if (!this.events) this.events = new EventEmitter({}); // a child gets its parent's bus in _assignInherit
-			this._config.hashes = this._config.hashes || config.hashes;
-			this._config.ready_hash = this._config.ready_hash || config.ready_hash;
-			this._config.timeout = Object.assign({}, config.timeout, this._config.timeout);
+			this._config.hashes = this._config.hashes || [...config.hashes];
+			this._config.ready_hash = this._config.ready_hash || [...config.ready_hash];
+			this._config.timeout = Object.assign({}, {...config.timeout}, this._config.timeout);
 			this._config.hash = this._config.hash || {};			
 	
 			// manually set the core hashes to avoid stack overflow from calls
