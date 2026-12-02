@@ -142,3 +142,14 @@ test('Feature() with an unknown feature rejects with invalid feature', async () 
 	await assert.rejects(new Promise((resolve, reject) => deva.Feature('nope', resolve, reject)), e => e === deva._messages.invalidfeature);
 	await deva.stop();
 });
+test('a lifecycle step never calls context() or changes _context', async () => {
+	const deva = build({vars: vars()});
+	await deva.init(fresh());
+	let calls = 0;
+	const context = deva.context;
+	deva.context = (...args) => { calls++; return context.apply(deva, args); };
+	const before = deva._context;
+	await deva.stop();
+	assert.equal(calls, 0, 'a lifecycle step does not call context()');
+	assert.equal(deva._context, before, 'a lifecycle step leaves _context alone');
+});
