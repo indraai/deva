@@ -98,7 +98,7 @@ Three things to know from this example:
 | `info` | Package-style info object (`id`, `name`, `version`, `dir`, `VLA`, ...). Returned by `info()`. `info.VLA.uid` goes into every `uid()`. |
 | `agent` | The agent profile: `id`, `key` (the Deva's name on the bus), `prompt`, `profile` (`name`, and optional `warning`, `notice`, `copyright`, `status`, `vectors`, `owner`, `creator`, `salute`). It can also carry custom `zones`, `actions`, `states`, `intents`, `beliefs` and `messages`, which are merged in without overwriting the core ones (keys already in config win), and then removed from the agent object. |
 | `config` | Local config. Needs a `hash` object. Can set `timeout.ask` in ms (default `30000`, `0` disables it). |
-| `vars` | Free-form variables on `this.vars`. `vars.context` maps context keys to display text. Must be plain JSON: `this.vars` is a deep copy made with `JSON.parse(JSON.stringify())`, so functions and `undefined` are dropped (`null` inside arrays), a `Map` or `Set` becomes `{}`, a `Date` becomes a string, and a `BigInt` throws. `stop()` clears `this.vars` and `init()` copies it fresh from the original, so changes made while running do not survive a restart. Save anything that must persist to your own file. |
+| `vars` | Free-form variables on `this.vars`. `vars.context` maps context keys to display text. Must be plain JSON: `this.vars` is a deep copy made with `JSON.parse(JSON.stringify())`, so functions and `undefined` are dropped (`null` inside arrays), a `Map` or `Set` becomes `{}`, a `Date` becomes a string, and a `BigInt` throws. `init()` copies it fresh from the original, so changes made while running do not survive a restart. Save anything that must persist to your own file. |
 | `utils`, `func` | Your helper functions. Bound to the Deva at `init`. |
 | `methods` | Public commands, reachable by `question('/name ...')` or by another Deva's `#key name ...`. Bound at `init`. Each takes a packet and returns a Promise of a string or `{text, html, data}`. |
 | `listeners` | `{eventName: handler}`. Bound and registered on the event bus at `init`. One handler per event name; a later `listen()` on the same name replaces it. |
@@ -124,7 +124,7 @@ An option passed as `undefined` keeps its default, the same as leaving it out. `
 
 ### The invoke chain
 
-`start`, `enter`, `done`, `ready`, `finish`, `complete`, `stop`, `close`, `leave`, `exit` and `shutdown` all run through `_invoke`. Each step sets the context, zone, action and state to its key, writes a timestamp under that key on the data (`data.start = Date.now()` and so on), re-stamps the data, and emits its `devacore:<key>` event. Then:
+`start`, `enter`, `done`, `ready`, `finish`, `complete`, `stop`, `close`, `leave`, `exit` and `shutdown` all run through `_invoke`. Each step sets the zone, action and state to its key, writes a timestamp under that key on the data (`data.start = Date.now()` and so on), re-stamps the data, and emits its `devacore:<key>` event. Then:
 
 - if an `on<Key>` hook exists, it calls `on<Key>(data, resolve)`, and **the hook decides what happens next**: call the next step (`this.enter(data, resolve)`) or `resolve(data)`;
 - otherwise it moves on to the next step itself.
@@ -245,7 +245,7 @@ All core events are listed in `_data/events.json` (25). The ones you'll usually 
 
 ## Error handling
 
-`err(err, packet, reject)` is the single error path. It sets the `bad` intent and the `error` context, feature, zone, action and state. It emits a stamped `devacore:error` packet carrying `error: {name, message, stack}` and the related packet. Then:
+`err(err, packet, reject)` is the single error path. It sets the `bad` intent and the `error` feature, zone, action and state. It emits a stamped `devacore:error` packet carrying `error: {name, message, stack}` and the related packet. Then:
 
 - if you defined `onError(err, packet, reject)`, it returns that, and **you own the outcome**. Call `reject` to fail the caller's promise, or the promise stays pending;
 - otherwise it calls `reject(err)`, or returns `Promise.reject(err)`.
