@@ -13,7 +13,7 @@ The full agreement is in [LICENSE.md](https://github.com/indraai/deva/blob/main/
 | | |
 |---|---|
 | **Agreement** | Vedic License Agreement (VLA) |
-| **VLA** | `31711622713594414221` |
+| **VLA** | `44290378548322292883` |
 | **Owner** | Quinn Michaels |
 | **Company** | Inside The Net, Inc. |
 | **Contact** | [quinn@indra.ai](mailto:quinn@indra.ai) |

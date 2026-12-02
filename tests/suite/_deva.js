@@ -2,7 +2,7 @@
 // Deva Core Test Suite: shared builder
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 // Owner Signature Required For Lawful Use.
-// Distributed under VLA:31711622713594414221 LICENSE.md
+// Distributed under VLA:44290378548322292883 LICENSE.md
 
 import Client from '../client.json' with {type:'json'};
 import Agent from '../agent.json' with {type:'json'};

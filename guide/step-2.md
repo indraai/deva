@@ -57,11 +57,11 @@ Copy the whole object it prints into `DATA` as `"VLA"`:
 
 ```json
 "VLA": {
-	"uid": "31711622713594414221",
+	"uid": "44290378548322292883",
 	"time": 1793599499238,
 	"iso": "2026-11-02T06:04:59.238Z",
 	"utc": "Mon, 02 Nov 2026 06:04:59 GMT",
-	"date": "Sunday, November 1, 2026 - 10:04:59 PM",
+	"date": "Tuesday, December 1, 2026 - 9:57:30 PM",
 	"license": "72443233535603396055",
 	"fingerprint": "zzMBZpU94qrbpev4Qht/sUkyT8D99Tsy7VZYmaAlVnE=",
 	"client": "Q9dobkaWSoReFRaX7A3/nVU1O4hm5brd9RtV1pmZ3Fo=",
@@ -156,11 +156,11 @@ Put together, `data/client.json` looks like this, with your VLA record in place 
 		"id": "00000000000000000001",
 		"key": "you",
 		"VLA": {
-			"uid": "31711622713594414221",
+			"uid": "44290378548322292883",
 			"time": 1793599499238,
 			"iso": "2026-11-02T06:04:59.238Z",
 			"utc": "Mon, 02 Nov 2026 06:04:59 GMT",
-			"date": "Sunday, November 1, 2026 - 10:04:59 PM",
+			"date": "Tuesday, December 1, 2026 - 9:57:30 PM",
 			"license": "72443233535603396055",
 			"fingerprint": "zzMBZpU94qrbpev4Qht/sUkyT8D99Tsy7VZYmaAlVnE=",
 			"client": "Q9dobkaWSoReFRaX7A3/nVU1O4hm5brd9RtV1pmZ3Fo=",
