@@ -310,7 +310,7 @@ Each JSON file has `id`, `title`, `copyright`, `VLA` and `DATA`, and the values 
 npm test
 ```
 
-This runs the assertion suite in `tests/suite/` with Node's built-in test runner (`node --test`), with no extra dependencies. GitHub Actions runs it on every push and pull request on Node 22 and 24, shown by the Tests badge at the top.
+This runs the assertion suite in `tests/suite/` with Node's built-in test runner (`node --test`), with no extra dependencies. GitHub Actions runs it on every push and pull request on Node 22 and 24, shown by the Deva Core Tests badge at the top.
 
 | File | Covers | Tests |
 |---|---|---|
