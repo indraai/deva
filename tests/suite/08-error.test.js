@@ -13,7 +13,7 @@ const fresh = () => structuredClone(client);
 // each test gets its own vars so a delete never reaches the shared agent.json data.
 const vars = () => structuredClone(agent.vars);
 
-test('err() rejects or hands off to onError without calling context(), a lifecycle step such as stop() never calls context() or changes _context, talks one stamped error packet, and context() and contexts()', async () => {
+test('err() rejects with the same error and never calls context()', async () => {
 	const deva = build({vars: vars()});
 	await deva.init(fresh());
 	let calls = 0;
