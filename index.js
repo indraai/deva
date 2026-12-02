@@ -384,6 +384,9 @@ class Deva {
 					this._config.timeout = {...config.timeout}; // restore the timeout defaults.
 					this._config.hash = {}; // restore the empty config hash.
 				}
+				
+				// if item is vars then restore the original start variables.
+				if (item === 'vars') this.vars = this.lib.copy(this._vars);
 			}      
 		}
 
@@ -1880,7 +1883,6 @@ class Deva {
 		- text: The text string to send to the prompt.
 	describe:-
 		The prompt function is used to broadcasat a global prompt event with a string. Thsi is handy when passing events between a cli and user interface for example.
-
 	usage: this.prompt('text')
 	***************/
 	prompt(text) {
@@ -1918,6 +1920,7 @@ class Deva {
 	func: core
 	params: none
 	describe: return core data.
+	usage: this.core();
 	***************/
 	core() {
 		if (!this._active) return this._messages.offline;
@@ -1961,6 +1964,7 @@ class Deva {
 	func: info
 	params: none
 	describe: return info data.
+	usage: this.info();
 	***************/
 	info() {
 		if (!this._active) return this._messages.offline;
@@ -1974,14 +1978,13 @@ class Deva {
 
 	/**************
 	func: status
-	params:
-		- msg: The msg is any additonal string to append to the end of hte call.
-	describe:
-		The status function provides an easy way to get the current status of a Deva
-		and append custom status messages that may pertain to any custom status call.
-
-		If the deva is offline it will return the offline message.
-	usage: this.status('msg')
+	describe: 
+		The status function provides an easy 
+		way to get the current status of a Deva and append 
+		custom status messages that may pertain to any custom 
+		status call. If the deva is offline it will return 
+		the offline message.
+	usage: this.status()
 	***************/
 	status() {
 		if (!this._active) return this._messages.offline;
@@ -2018,19 +2021,16 @@ class Deva {
 			this.feature(key, id.uid);
 			this.action(key, id.uid);
 			this.state(key, id.uid);
-			this.context(key, id.uid);
 
 			const params = msg.split(' '); // split the msg into an array by spaces.
-
-			const splitText = params[0].split(':');
-			const part = splitText[1] ? splitText[1].toUpperCase() : 'MAIN';
-			const helpFile = splitText[0] ? splitText[0] : 'main';
-						
-			const helpPath = this.lib.path.join(help_dir, key, `${helpFile}.feecting`);
+			const splitParams = params[0].split(':'); // Split params for the template path and part.
+			const part = splitParams[1] ? splitParams[1].toUpperCase() : 'MAIN';
+			const helpFile = splitParams[0] ? splitParams[0] : 'main'; // set helpfile.						
+			const helpPath = this.lib.path.join(help_dir, key, `${helpFile}.feecting`); // set help file path.
 
 			this.state('try', `${key}:${id.uid}`);
 			try {
-				// check if help file exists first and resolve if no file
+				// check if help file exists first and resolve message if no file
 				const helpExists = this.lib.fs.existsSync(helpPath); // check if help file exists
 				if (!helpExists) {
 					this.action('resolve', `${key}:not:exists:${id.uid}`);
@@ -2069,7 +2069,7 @@ class Deva {
 	func: err
 	params:
 		- err: The error to process
-		- data: Any additional data associated with the error
+		- packet: Any additional data associated with the error
 		- reject: An associated promise reject if the caller requires.
 	describe:
 		The err function provides the consistent error manage of the system.
@@ -2080,8 +2080,6 @@ class Deva {
 		If there is no onError function, err calls reject(err) itself.
 	
 	usage: this.err(err, data, reject);
-	
-	
 	***************/
 	err(err,packet,reject=false) {
 		const id = this.uid();
