@@ -185,9 +185,7 @@
         "concerns": [],
         "global": [
           {"indra": "https://indra.ai"},
-          {"world": "https://deva.world"},
-          {"space": "https://deva.space"},
-          {"cloud": "https://deva.cloud"}
+          {"world": "https://deva.world"}
         ],
         "devas": {}
       },
