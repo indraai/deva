@@ -13,7 +13,11 @@ import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-export const client = Client.DATA;
+const _client = structuredClone(Client.DATA);
+_client.VLA = pkg.VLA;
+for (const key of Object.keys(_client.features.license.devas)) _client.features.license.devas[key] = pkg.VLA;
+export const client = _client;
+
 export const agent = Agent.DATA;
 export {pkg};
 
