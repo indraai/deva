@@ -2,7 +2,7 @@
 // Deva Core Test Suite: step 4, the VLA license check
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 // Owner Signature Required For Lawful Use.
-// Distributed under VLA:31711622713594414221 LICENSE.md
+// Distributed under VLA:44290378548322292883 LICENSE.md
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +16,7 @@ const wait = ms => new Promise(res => setTimeout(res, ms));
 
 test('the test client carries the same VLA as the package', () => {
 	assert.deepEqual(client.VLA, pkg.VLA);
-	assert.equal(pkg.VLA.uid, '31711622713594414221');
+	assert.equal(pkg.VLA.uid, '44290378548322292883');
 });
 
 test('a good VLA activates the Deva and init() reaches ready', async () => {

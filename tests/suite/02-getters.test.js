@@ -2,7 +2,7 @@
 // Deva Core Test Suite: step 2, feature getters
 // Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 // Owner Signature Required For Lawful Use.
-// Distributed under VLA:31711622713594414221 LICENSE.md
+// Distributed under VLA:44290378548322292883 LICENSE.md
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
