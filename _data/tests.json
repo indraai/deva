@@ -49,7 +49,7 @@
 				"file": "06-shutdown.test.js",
 				"title": "Shutdown",
 				"describe": "stop() stops child Devas first, runs the full chain in order to onShutdown, clears features, answers pending asks offline and leaves nothing on the event bus.",
-				"count": 11
+				"count": 14
 			},
 			{
 				"file": "07-help.test.js",
@@ -61,7 +61,7 @@
 				"file": "08-error.test.js",
 				"title": "Error",
 				"describe": "err() rejects or hands off to onError without calling context(), talks one stamped error packet, and context() and contexts() read each Deva's own vars.context, falling back safely when it is missing. A local method that rejects or throws rejects question() with one error packet, a child ask error is logged by both Devas, and an unknown feature is rejected.",
-				"count": 10
+				"count": 11
 			},
 			{
 				"file": "09-ready-hash.test.js",
