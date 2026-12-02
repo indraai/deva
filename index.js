@@ -351,7 +351,6 @@ class Deva {
 		
 		const {next_key, onfunc, clear} = config.invoke[key];
 		this.action('invoke', `${key}:${data.id.uid}`);    
-		this.context(key, data.id.uid);
 		this.zone(key, data.id.uid);
 		this.action(key, data.id.uid);
 		this.state(key, data.id.uid);
