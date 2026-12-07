@@ -18,7 +18,7 @@ features:
     url: /docs/#stamping-and-the-hash-tiers
     link: Hash tiers
   - title: Tested in the open
-    text: Node's built-in test runner, no extra dependencies, run on Node 22 and 24 on every push.
+    text: Node's built-in test runner, no extra dependencies, run on Node 24 on every push.
     url: /tests/
     link: Test suites
 ---
@@ -29,7 +29,7 @@ features:
 
 Each agent is one `Deva` class instance on a shared event bus. As it works, it moves through named features, zones, actions, states, intents, beliefs and contexts, and it announces every step as an event. Every data packet it builds is stamped with cumulative md5, sha256 and sha512 hashes.
 
-Node.js 22 or later. ES modules only.
+Node.js 24.23.0 or later. ES modules only.
 
 ## Start here
 

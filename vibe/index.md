@@ -52,7 +52,7 @@ A Deva is one instance of the single `Deva` class in the Core's `index.js`. You 
 
 Then you call `init(client)` with a **client** object. The client is who the office is working for. It carries the VLA and the settings for each client feature.
 
-The Core runs on **Node.js 22 or later** and is **ES modules only** (`import`, not `require`). It has no runtime dependencies.
+The Core runs on **Node.js 24.23.0 or later** and is **ES modules only** (`import`, not `require`). It has no runtime dependencies.
 
 ## The logbook: diary labels
 

@@ -30,7 +30,7 @@ Deva is a Vedic-based, event-driven, context-aware Feature, Zone, Action and Sta
 
 ## Requirements
 
-- Node.js **22 or later** (`engines.node: ">=22"`), npm 9.5.1 or later.
+- Node.js **24.23.0 or later** (`engines.node: ">=24.23.0"`), npm 9.5.1 or later.
 - ES modules only. The package is `"type": "module"` and uses JSON import attributes (`import x from './x.json' with {type: 'json'}`). `require()` won't work.
 - A **client object that carries a VLA** matching the one in Deva's `package.json`. `init()` refuses to start without it (see [Lifecycle](#lifecycle)).
 
@@ -310,7 +310,7 @@ Each JSON file has `id`, `title`, `copyright`, `VLA` and `DATA`, and the values 
 npm test
 ```
 
-This runs the assertion suite in `tests/suite/` with Node's built-in test runner (`node --test`), with no extra dependencies. GitHub Actions runs it on every push and pull request on Node 22 and 24, shown by the Deva Core Tests badge at the top.
+This runs the assertion suite in `tests/suite/` with Node's built-in test runner (`node --test`), with no extra dependencies. GitHub Actions runs it on every push and pull request on Node 24.23.0 or later, shown by the Deva Core Tests badge at the top.
 
 | File | Covers | Tests |
 |---|---|---|
