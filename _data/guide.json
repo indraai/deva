@@ -7,7 +7,7 @@
 		"project": "hello-deva",
 		"deva": "Hello Deva",
 		"package": "@indra.ai/deva",
-		"node": "24.30.0",
+		"node": "24.23.0",
 		"npm": "9.5.1",
 		"install": "npm install @indra.ai/deva",
 		"run": "node index.js",
