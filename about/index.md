@@ -58,7 +58,7 @@ These are ideas for where the design fits, not a list of finished products.
 - **Runtime:** Node.js 24.23.0 or later, npm 9.5.1 or later. ES modules only.
 - **Dependencies:** none beyond Node.js itself. The Core's own code makes no network calls, and anything that reaches outside your system is code you add.
 - **Size:** one main class in a single file, plus JSON configuration. It is small enough for a team to read in full.
-- **Built-in helpers:** the Core's `lib` gives your Devas file, operating system and process helpers (including `exec` and `spawn`) and encrypt and decrypt functions. Treat a Deva as trusted code that runs with your process's permissions, and review how you use these helpers.
+- **Built-in helpers:** the Core's `lib` gives your Devas file, operating system and encrypt and decrypt functions. Treat a Deva as trusted code that runs with your process's permissions, and review how you use these helpers.
 - **Integration:** it is a library inside your own process, not a hosted service. You decide how to deploy it, where it logs, and what it connects to.
 - **Package:** [`@indra.ai/deva`](https://www.npmjs.com/package/@indra.ai/deva) on npm, source on [GitHub](https://github.com/indraai/deva).
 
