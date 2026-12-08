@@ -49,7 +49,7 @@ test('license_check() approves a matching VLA with stamped hashes', async () => 
 test('a changed VLA resolves with the invalid check message and stays inactive', async () => {
 	const deva = build();
 	const seen = [];
-	deva.events.on('devacore:ready', () => seen.push('ready'));
+	deva.events.on(deva._events.ready, () => seen.push('ready'));
 	const VLA = {...structuredClone(client.VLA), uid: '00000000000000000000'};
 	const result = await deva.init(fresh({VLA}));
 	await wait(100);

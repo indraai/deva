@@ -39,7 +39,7 @@ test('init() waits for onReady to resolve', async () => {
 			release = () => { order.push('hook-resolve'); resolve(data); };
 		},
 	});
-	deva.events.on('devacore:ready', () => order.push('ready-event'));
+	deva.events.on(deva._events.ready, () => order.push('ready-event'));
 	const p = deva.init(fresh()).then(data => { order.push('await'); return data; });
 
 	await wait(400);
@@ -56,8 +56,8 @@ test('init() waits for onReady to resolve', async () => {
 test('a failing feature step rejects init() and stops the chain', async () => {
 	const seen = [];
 	const deva = build({ onReady(data, resolve) { seen.push('onReady'); resolve(data); } });
-	for (const e of ['start', 'ready']) deva.events.on(`devacore:${e}`, () => seen.push(e));
-	deva.events.on('devacore:action', p => { if (p.value === 'feature') seen.push(p.text); });
+	for (const e of ['start', 'ready']) deva.events.on(deva._events[e], () => seen.push(e));
+	deva.events.on(deva._events.action, p => { if (p.value === 'feature') seen.push(p.text); });
 
 	await assert.rejects(deva.init(fresh({features: null})));
 	await wait(200);

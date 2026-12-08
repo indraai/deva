@@ -71,7 +71,7 @@ test.describe('after init', () => {
 	test('the question event broadcasts the packet', async () => {
 		let heard = false;
 		const on = packet => { heard = packet; };
-		deva.events.once('devacore:question', on);
+		deva.events.once(deva._events.question, on);
 		await deva.question('/greet event');
 		assert.equal(heard.q.text, 'event');
 	});
