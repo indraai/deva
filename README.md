@@ -42,7 +42,7 @@ npm install @indra.ai/deva
 
 ## Quick start
 
-This is a minimal working Deva with one method. `client.json` is a client file shaped like [`tests/client.json`](https://github.com/indraai/deva/tests/client.json). Its `DATA.VLA` must match the `VLA` block in Deva's `package.json`.
+This is a minimal working Deva with one method. `client.json` is a client file shaped like [`tests/client.json`](https://github.com/indraai/deva/blob/main/tests/client.json). Its `DATA.VLA` must match the `VLA` block in Deva's `package.json`.
 
 ```javascript
 import Deva from '@indra.ai/deva';

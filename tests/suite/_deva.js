@@ -28,7 +28,7 @@ export const info = {
 	version: pkg.version,
 	author: pkg.author.name,
 	email: pkg.author.email,
-	url: pkg.authorurl,
+	url: pkg.homepage,
 	copyright: pkg.copyright,
 	dir: __dirname,
 	git: pkg.repository.url,
