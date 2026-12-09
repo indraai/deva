@@ -1,7 +1,7 @@
 {
   "id": "44290378548322292883",
   "name": "@indra.ai/deva",
-  "version": "1.68.17",
+  "version": "1.68.18",
   "description": "Deva Core a Vedic-based Event Driven Context Aware Feature, Zone, Action, and State Machine integrated Artificial Intelligence Framework",
   "main": "index.js",
   "license": "VLA:44290378548322292883 LICENSE.md",
