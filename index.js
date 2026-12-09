@@ -1139,7 +1139,7 @@ class Deva {
 			}).then(() => {
 				return this._assignListeners();
 			}).then(() => {
-				if (!this._beliefs[this._belief]) this.prompt(this.messages.no_belief);
+				if (!this._beliefs[this._belief]) this.prompt(this._messages.no_belief);
 				this.belief(this._belief, `init:${data.id.uid}`);
 				
 				this.feature('init', data.id.uid);
