@@ -15,3 +15,6 @@ vendor/
 Gemfile
 Gemfile.lock
 .ruby-version
+robots.txt
+.nova/
+.github/

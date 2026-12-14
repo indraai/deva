@@ -70,6 +70,7 @@
     "Deva Core",
     "Deva Core Recursion Framework",
     "Deva",
+    "Deterministic Emergent Virtualization Algorithm",
     "AI Framework",
     "Indra.ai",
     "Deva.world",
@@ -83,7 +84,7 @@
   "homepage": "https://deva.world",
   "eslintConfig": {
     "parserOptions": {
-      "ecmaVersion": 6
+      "ecmaVersion": "latest"
     }
   },
   "engines": {
