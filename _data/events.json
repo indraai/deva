@@ -29,7 +29,8 @@
 		"belief": "devacore:belief",
 		"load": "devacore:load",
 		"unload": "devacore:unload",
+		"begin": "devacore:begin",
 		"intake": "devacore:intake",
-		"begin": "devacore:begin"
+		"ingest": "devacore:ingest"
 	}
 }
