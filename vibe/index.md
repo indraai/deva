@@ -6,7 +6,7 @@ image: /assets/banner.png
 permalink: /vibe/
 ---
 
-[![npm](https://img.shields.io/npm/v/@indra.ai/deva)](https://www.npmjs.com/package/@indra.ai/deva) [![Tests](https://github.com/indraai/deva/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/@indra.ai/deva)](https://www.npmjs.com/package/@indra.ai/deva) [![Tests](https://github.com/indraai/deva/actions/workflows/test.yml/badge.svg)](https://github.com/indraai/deva/actions/workflows/test.yml) [![Publish](https://github.com/indraai/deva/actions/workflows/publish.yml/badge.svg)](https://github.com/indraai/deva/actions/workflows/publish.yml)
 
 **{{page.description}}**
 
