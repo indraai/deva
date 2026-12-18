@@ -75,6 +75,7 @@ typings/
 
 # Output of 'npm pack'
 *.tgz
+!packs/*.tgz
 
 # Yarn Integrity file
 .yarn-integrity
