@@ -136,7 +136,7 @@ export default {
 		intake: {
 			prev_key: 'begin',
 			next_key: 'ingest',
-			onfunc: 'onIngest',
+			onfunc: 'onIntake',
 			clear: false,
 		},
 		ingest: {
