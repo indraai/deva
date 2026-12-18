@@ -126,7 +126,7 @@ An option passed as `undefined` keeps its default, the same as leaving it out. `
 
 `start`, `enter`, `done`, `ready`, `begin`, `intake`, `ingest`, `finish`, `complete`, `stop`, `close`, `leave`, `exit` and `shutdown` all run through `_invoke`. Each step sets the zone, action and state to its key, writes a timestamp under that key on the data (`data.start = Date.now()` and so on), re-stamps the data, and emits its `devacore:<key>` event. Then:
 
-- if an `on<Key>` hook exists, it calls `on<Key>(data, resolve)`, and **the hook decides what happens next**: call the next step (`this.enter(data, resolve)`) or `resolve(data)`;
+- if an `on<Key>` hook exists, it calls `on<Key>(data, resolve, reject)`, and **the hook decides what happens next**: call the next step (`this.enter(data, resolve, reject)`) or `resolve(data)`;
 - otherwise it moves on to the next step itself.
 
 | Step | Next by default | Hook |
@@ -242,7 +242,7 @@ The features are `init, agent, client, license, error, log, data, report, legal,
 
 ## Events
 
-All core events are listed in `_data/events.json` (25). The ones you'll usually listen to:
+All core events are listed in `_data/events.json` (28). The ones you'll usually listen to:
 
 `devacore:prompt`, `devacore:error`, `devacore:question`, `devacore:answer`, `devacore:ask`, `devacore:start`, `devacore:enter`, `devacore:done`, `devacore:ready`, `devacore:finish`, `devacore:complete`, `devacore:stop`, `devacore:exit`, `devacore:shutdown`, `devacore:context`, `devacore:feature`, `devacore:zone`, `devacore:action`, `devacore:state`, `devacore:intent`, `devacore:belief`, `devacore:load`, `devacore:unload`, `devacore:begin`, `devacore:intake`, `devacore:ingest`.
 
