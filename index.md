@@ -41,7 +41,7 @@ A Deva starts only when the client's Vedic License Agreement matches the one in 
 
 Node.js 24.23.0 or later, and npm 9.5.1 or later. ES modules only. Deva Core has no runtime dependencies.
 
-The source on this site is Deva Core 1.68.35. The package currently published on npm is 1.68.32.
+The source on this site is Deva Core 1.68.36. The package currently published on npm is 1.68.32.
 
 ## Start here
 
