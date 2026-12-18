@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Deva Core
-headline: Agents that keep a verifiable record of every step.
+headline: What is a Deva?
 description: A Vedic-based, event-driven Node.js framework for building integrated AI agents, with stamped, verifiable data on every step.
 image: /assets/banner.png
 features:

@@ -100,7 +100,7 @@ table td code { white-space: nowrap; }
 /* Home */
 .home .hero { display: flex; align-items: center; gap: 2.5rem; padding: 3rem 0 2rem; }
 .hero-logo { flex: 0 0 auto; width: 180px; height: 180px; filter: drop-shadow(0 10px 40px rgba(255, 92, 138, .35)); }
-.hero-eyebrow { letter-spacing: .04em; font-size: .95rem; color: var(--orange); margin: 0 0 .5rem; font-weight: 600; text-transform: none; }
+.hero-eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--orange); margin: 0 0 .5rem; font-weight: 600; }
 .hero-title { font-size: 2.9rem; line-height: 1.1; margin: 0 0 1rem; background: linear-gradient(90deg, #fff 30%, #ffb3c8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-lead { color: var(--muted); font-size: 1.15rem; max-width: 40rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 1rem; }
