@@ -2,7 +2,7 @@
 # Copyright ©2000-2026 Quinn Michaels; All rights reserved.
 # Owner Signature Required For Lawful Use.
 # Distributed under VLA:44290378548322292883 LICENSE.md
-name: Deva Core Tests
+name: Deva Tests
 
 on:
   push:
