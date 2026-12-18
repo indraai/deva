@@ -28,6 +28,8 @@
 		"intent": "devacore:intent",
 		"belief": "devacore:belief",
 		"load": "devacore:load",
-		"unload": "devacore:unload"
+		"unload": "devacore:unload",
+		"intake": "devacore:intake",
+		"begin": "devacore:begin"
 	}
 }

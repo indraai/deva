@@ -336,11 +336,11 @@ class Deva {
 	/**************
 	func: _invoke
 	params:
-	- data: the data to pass to the resolve
+	- opts: the data to pass to the resolve
 	- resolve: the complete resolve to pass back
 	describe: The _invoke function is used for the recursion over 
 						init, start, enter, done ready, finish, complete
-	usage: this.complete(data, resolve)
+	usage: this._invoke(opts)
 	***************/
 	_invoke(opts) {
 		const {key, data, resolve} = opts;
@@ -795,7 +795,9 @@ class Deva {
 
 				// stamp the question
 				packet.q = this._stamp(packet.q, method, id.uid);
-
+				
+				// insert the start and begin lifecycle events here in the question.
+				
 				this.action('talk', `${this._events.question}:${id.uid}`);
 				this.intent('good', `${this._events.question}:${id.uid}`);
 				this.talk(this._events.question, this.lib.copy(packet)); // global question event make sure to copy data.
@@ -1302,6 +1304,32 @@ class Deva {
 		else return this._invoke({key,data,resolve}); // else run the key invoke.
 	}
 	
+	/**************
+	func: intake
+	params:
+	- data: the data to pass to the resolve
+	- resolve: the intake resolve to pass back
+	describe: This function is used to relay into the intake state before the question or data.
+	usage: this.intake(data, resolve)
+	***************/
+	intake(data, resolve) {
+		if (!this._active) return resolve(this._messages.offline);
+		return this._invoke({key:'intake',data,resolve});                
+	}
+	
+	/**************
+	func: begin
+	params:
+	- data: the data to pass to the resolve
+	- resolve: the begin resolve to pass back
+	describe: This function is used to relay into the begin state before the question or data.
+	usage: this.begin(data, resolve)
+	***************/
+	begin(data, resolve) {
+		if (!this._active) return resolve(this._messages.offline);
+		return this._invoke({key:'begin',data,resolve});                
+	}
+
 	/**************
 	func: finish
 	params:
