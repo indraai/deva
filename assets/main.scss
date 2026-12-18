@@ -56,7 +56,7 @@ blockquote { color: var(--muted); border-left: 4px solid var(--purple); font-sty
 	position: sticky; top: 0; z-index: 10;
 	min-height: 60px;
 }
-.site-title, .site-title:visited { color: #fff; font-weight: 700; font-size: 1.15rem; letter-spacing: 0; line-height: 60px; display: inline-flex; align-items: center; gap: .5rem; }
+.site-title, .site-title:visited { color: #fff; font-family: "cinzel", serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0; line-height: 60px; display: inline-flex; align-items: center; gap: .5rem; }
 .site-title:hover { text-decoration: none; }
 .site-logo { width: 28px; height: 28px; border-radius: 6px; }
 .site-nav { line-height: 60px; }
