@@ -798,6 +798,7 @@ class Deva {
 				
 				// insert the start and begin lifecycle events here in the question.
 				
+				
 				this.action('talk', `${this._events.question}:${id.uid}`);
 				this.intent('good', `${this._events.question}:${id.uid}`);
 				this.talk(this._events.question, this.lib.copy(packet)); // global question event make sure to copy data.
@@ -1305,19 +1306,6 @@ class Deva {
 	}
 	
 	/**************
-	func: intake
-	params:
-	- data: the data to pass to the resolve
-	- resolve: the intake resolve to pass back
-	describe: This function is used to relay into the intake state before the question or data.
-	usage: this.intake(data, resolve)
-	***************/
-	intake(data, resolve) {
-		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'intake',data,resolve});                
-	}
-	
-	/**************
 	func: begin
 	params:
 	- data: the data to pass to the resolve
@@ -1330,6 +1318,32 @@ class Deva {
 		return this._invoke({key:'begin',data,resolve});                
 	}
 
+	/**************
+	func: intake
+	params:
+	- data: the data to pass to the resolve
+	- resolve: the intake resolve to pass back
+	describe: This function is used to relay into the intake state before the question or data.
+	usage: this.intake(data, resolve)
+	***************/
+	intake(data, resolve) {
+		if (!this._active) return resolve(this._messages.offline);
+		return this._invoke({key:'intake',data,resolve});                
+	}
+
+	/**************
+	func: ingest
+	params:
+	- data: the data to pass to the resolve
+	- resolve: the ingest resolve to pass back
+	describe: This function is used to relay into the ingest state to process the question or data.
+	usage: this.ingest(data, resolve)
+	***************/
+	ingest(data, resolve) {
+		if (!this._active) return resolve(this._messages.offline);
+		return this._invoke({key:'ingest',data,resolve});                
+	}
+	
 	/**************
 	func: finish
 	params:
