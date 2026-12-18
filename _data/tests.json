@@ -74,6 +74,12 @@
 				"title": "Vocabulary",
 				"describe": "Two Devas in one process each keep their own agent zones, actions, states, intents, beliefs and messages, and neither mutates the shared base config.",
 				"count": 1
+			},
+			{
+				"file": "11-question-lifecycle.test.js",
+				"title": "Question Lifecycle",
+				"describe": "A question runs begin, intake and ingest before ask or answer, announces those devacore events in order, stamps each step's time and hashes, sets isAsk and isCmd, and onBegin or onIntake can pass the question on or stop it.",
+				"count": 12
 			}
 		],
 		"edgecases": [
