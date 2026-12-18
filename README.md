@@ -356,7 +356,7 @@ These are the public methods.
 | `uid(guid=false)` | uid object | See [The packet](#the-packet). |
 | `hash(data, algo='md5')` | base64 string | `md5`, `sha256`, `sha512` |
 | `_stamp(data, label?, uid?)` / `_unstamp(data)` | same object | See [Stamping](#stamping-and-the-hash-tiers). |
-| `license_check(personalVLA, packageVLA)` | stamped approval or `false` | |
+| `license_check(personalVLA, packageVLA)` | stamped approval or `❌ Invalid VLA Check` / `❌ Bad Personal VLA` |
 | `load(key, client)` / `unload(key)` | Promise | Init or stop a child Deva in `devas`. |
 | `err(err, packet, reject?)` | — | See [Error handling](#error-handling). |
 | `help(msg, help_dir)` | Promise of feecting text | See [Help](#help). |

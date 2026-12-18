@@ -121,7 +121,7 @@ After `init`, the Deva walks through named steps. Each step does the same things
 | ready | (finished) | `onReady` |
 | begin | intake | `onBegin` |
 | intake | ingest | `onIntake` |
-| ingest | (ask / answer) | —
+| ingest | (ask / answer) | — |
 | finish | complete | `onFinish` |
 | complete | (finished) | `onComplete` |
 | stop | close | `onStop` |
@@ -335,7 +335,6 @@ Ask these yourself, or paste them to your AI assistant:
 - [ ] Do I have a `devacore:error` listener, and does my `onError` (if any) call `reject`?
 - [ ] Do I use `packet.id.uid` for ids?
 - [ ] Have I checked the logbook output once by eye, to see it's recording what I expect?
-- [ ] Do I have my own checks of the results, since `npm test` doesn't assert anything yet?
 - [ ] After upgrading the Core, have I rechecked the lists and the changelog for renamed or removed names?
 - [ ] Do I call `stop()` when finished?
 
