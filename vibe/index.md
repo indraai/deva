@@ -119,6 +119,9 @@ After `init`, the Deva walks through named steps. Each step does the same things
 | enter | done | `onEnter` |
 | done | ready | `onDone` |
 | ready | (finished) | `onReady` |
+| begin | intake | `onBegin` |
+| intake | ingest | `onIntake` |
+| ingest | (ask / answer) | —
 | finish | complete | `onFinish` |
 | complete | (finished) | `onComplete` |
 | stop | close | `onStop` |
@@ -158,8 +161,8 @@ Every logbook line is also announced (`devacore:state`, `devacore:action`, and s
 The answer to a `question()` is a **packet**, which is like a sealed envelope holding the question and the answer:
 
 ```text
-packet: id, q, a, created, finish, complete, md5, sha256, sha512
-	q:    id, agent, client, meta{key, method, params}, text, data, created, md5, sha256, sha512
+packet: id, q, a, created, begin, intake, ingest, finish, complete, md5, sha256, sha512
+	q:    id, agent, client, meta{key, method, params, isAsk, isCmd}, text, data, created, md5, sha256, sha512
 	a:    id, agent, client, meta{key, method, params}, text, html, data, created, md5, sha256, sha512
 ```
 
@@ -309,7 +312,7 @@ Why it's "safe":
 ### Current limits (true at version 1.62.92)
 
 - **Unknown names are silent.** A name that isn't in `_data` (or your agent's additions) makes `feature`, `zone`, `action`, `state`, `intent` and `belief` do nothing at all. That keeps the vocabulary strict, but a typo, or a name removed from `_data` in a later version, can quietly drop logbook lines. Check the lists after upgrading.
-- **`npm test` has no assertions yet.** It runs a Deva through its lifecycle and passes as long as nothing throws. Assertion tests are planned. Until then, "tests pass" means "it didn't crash," not "it did the right thing."
+- **`npm test`** now runs the assertion suite in `tests/suite/` (12 suites, 117 tests) with Node's built-in test runner.
 - **The license-failure prompt isn't heard.** `init` calls `prompt()` with the license failure message, but the Deva isn't active yet, so no `devacore:prompt` is announced (we counted zero). Check the value `init` resolves with instead.
 
 ### Where documentation says more than the code does

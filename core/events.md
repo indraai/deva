@@ -18,7 +18,7 @@ Everything the Core does is announced on that bus. The base events all start wit
 
 - Start up: `devacore:start`, `devacore:enter`, `devacore:done`, `devacore:ready`
 - Shut down: `devacore:stop`, `devacore:close`, `devacore:leave`, `devacore:exit`, `devacore:shutdown`
-- Questions: `devacore:finish` and `devacore:complete` close out a question the Deva has asked another Deva.
+- Questions: `devacore:begin`, `devacore:intake`, and `devacore:ingest` run before each question is dispatched. `devacore:finish` and `devacore:complete` close out a question the Deva has asked another Deva.
 
 **Record events** announce each time the Deva sets a value in the workflow system: `devacore:feature`, `devacore:zone`, `devacore:action`, `devacore:state`, `devacore:intent`, `devacore:belief` and `devacore:context`. One call such as `this.action('return', id)` fires `devacore:action` with a hashed record of that call.
 
