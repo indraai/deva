@@ -79,18 +79,6 @@ export default {
 			onfunc: 'onReady',
 			clear: false,
 		},
-		finish: {
-			prev_key: 'answer',
-			next_key: 'complete',
-			onfunc: 'onFinish',
-			clear: false,
-		},
-		complete: {
-			prev_key: 'finish',
-			next_key: false,
-			onfunc: 'onComplete',
-			clear: false,
-		},
 		stop: {
 			prev_key: false,
 			next_key: 'close',
@@ -138,6 +126,36 @@ export default {
 				'_config': {},
 				'_active': false,
 			},
+		},
+		begin: {
+			prev_key: false,
+			next_key: 'intake',
+			onfunc: 'onBegin',
+			clear: false,
+		},
+		intake: {
+			prev_key: 'begin',
+			next_key: 'ingest',
+			onfunc: 'onIngest',
+			clear: false,
+		},
+		ingest: {
+			prev_key: 'intake',
+			next_key: false,
+			onfunc: 'onIngest',
+			clear: false,
+		},
+		finish: {
+			prev_key: 'answer',
+			next_key: 'complete',
+			onfunc: 'onFinish',
+			clear: false,
+		},
+		complete: {
+			prev_key: 'finish',
+			next_key: false,
+			onfunc: 'onComplete',
+			clear: false,
 		}
 	},
 	context: false,
