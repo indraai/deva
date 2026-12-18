@@ -23,12 +23,13 @@ jobs:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
       - run: npm test
-      - name: Publish to npm if version is new
+      - name: Stage publish to npm if version is new
         run: |
           NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
           if npm view "${NAME}@${VERSION}" version >/dev/null 2>&1; then
             echo "${NAME}@${VERSION} is already published; skipping."
           else
-            npm publish --provenance --access public
+            npm install -g npm@latest
+            npm stage publish --provenance --access public
           fi
