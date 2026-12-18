@@ -2,7 +2,7 @@
 layout: home
 title: Deva Core
 headline: What is a Deva?
-description: A Vedic-based, event-driven Node.js framework for building integrated AI agents, with stamped, verifiable data on every step.
+description: A Deva is Vedic knowledge fused with modern AI, a mind that thinks, speaks, and acts, and leaves a sealed record of every thought, word, and deed.
 image: /assets/banner.png
 features:
   - title: A shared event bus
