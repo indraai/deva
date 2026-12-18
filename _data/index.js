@@ -142,7 +142,7 @@ export default {
 		ingest: {
 			prev_key: 'intake',
 			next_key: false,
-			onfunc: 'onIngest',
+			onfunc: false,
 			clear: false,
 		},
 		finish: {

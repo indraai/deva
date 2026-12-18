@@ -336,14 +336,13 @@ class Deva {
 	/**************
 	func: _invoke
 	params:
-	- opts: the data to pass to the resolve
-	- resolve: the complete resolve to pass back
+	- opts: {key, data, resolve, reject}
 	describe: The _invoke function is used for the recursion over 
 						init, start, enter, done ready, finish, complete
 	usage: this._invoke(opts)
 	***************/
 	_invoke(opts) {
-		const {key, data, resolve} = opts;
+		const {key, data, resolve, reject} = opts;
 		if (!this._active) return resolve(this._messages.offline);
 		if (!key) return resolve (this._messages.nokey);
 		if (!config.invoke[key]) return resolve (this._messages.invalidkey);
@@ -395,13 +394,13 @@ class Deva {
 			this.action('return', `onfunc:${onfunc}:${data.id.uid}`); // action return
 			this.state('valid', `onfunc:${onfunc}:${data.id.uid}`); // state valid
 			this.intent('good', `onfunc:${onfunc}:${data.id.uid}`); // intent good
-			return this[onfunc](data, resolve);
+			return this[onfunc](data, resolve, reject);
 		}
 	
 		this.action('return', `${key}:${data.id.uid}`); // return action complete
 		this.state('valid', `${key}:${data.id.uid}`); // return state valid
 		this.intent('good', `${key}:${data.id.uid}`); // return intent good
-		return next_key ? this[next_key](data, resolve) : resolve(data);
+		return next_key ? this[next_key](data, resolve, reject) : resolve(data);
 	}
 	
 	/**************
@@ -756,126 +755,48 @@ class Deva {
 
 		return new Promise((resolve, reject) => {
 		
-			this.state('try', `${method}:${id.uid}`); // set state to try for process. 
-			try { // try to answer the question
-				if (isAsk) { // determine if hte question isAsk
-					// if:isAsk split the agent key and remove first command character
-					key = t_split[0].substring(1);
-					//if:isAsk use text split index 1 as the parameter block
-					params = t_split[1] ? t_split[1].split(':') : false;
-					method = params[0]; // the method to check is then params index 0
-					text = t_split.slice(2).join(' ').trim(); // rejoin the text with space
-					this.state('ask', `${key}:${method}:${id.uid}`);
-				}
-				else if (isCmd) { // determine if the question is a command
-					//if:isCmd use text split index 1 as the parameter block
-					params = t_split[0] ? t_split[0].split(':') : false;
-					method = t_split[0].split(':')[0].substring(1); // if:isCmd use the 0 index as the command
-					text = t_split.slice(1).join(' ').trim(); // if:isCmd rejoin the string on the space after removing first index
-					this.state('cmd', `${method}:${id.uid}`); // set the state to cmd.
-				}
-
-				const agent = this.agent(); // set the agent for the packet.
-				const client = this.client(); // set the client for the packet.
-				
-				this.state('data', `${method}:q:${id.uid}`);
-				packet.q = { // build packet.q container
-					id: this.uid(), // set the transport id for the question.
-					agent, // set the agent
-					client, // set the client
-					meta: { // build the meta container
-						key, // set the key variable
-						method, // set method to track function use
-						params, // set any params that are associated
-					},
-					text, // set the text for the packet.
-					data, // set the data object
-					created: Date.now(), // timestamp the question
-				}
-
-				// stamp the question
-				packet.q = this._stamp(packet.q, method, id.uid);
-				
-				// insert the start and begin lifecycle events here in the question.
-				
-				
-				this.action('talk', `${this._events.question}:${id.uid}`);
-				this.intent('good', `${this._events.question}:${id.uid}`);
-				this.talk(this._events.question, this.lib.copy(packet)); // global question event make sure to copy data.
-
-				if (isAsk) { // isAsk check if the question isAsk and talk
-					// if: isAsk wait for the once event which is key'd to the packet ID for specified responses
-					this.action('ask', `${key}:${id.uid}`);
-					this.intent('good', `ask:${key}:${id.uid}`);
-					const evt = `${key}:ask:${packet.id.uid}`; // the once event keyed to this packet.
-					const pending = {evt, handler: false, timer: false, resolve}; // tracked so shutdown can clean up.
-					
-					// single place to release the listener, the timer, and the pending record.
-					const release = () => {
-						clearTimeout(pending.timer);
-						this._pending.delete(pending);
-						if (this.events) {
-							packet.a = false;
-							this.ignore(evt, pending.handler);
-							this.talk(evt, this.lib.copy(packet));
-						}
-					};
-					
-					pending.handler = answer => {
-						clearTimeout(pending.timer); // an answer arrived so cancel the timeout.
-						this._pending.delete(pending);
-
-						// the asked Deva failed so the asker handles the error like a local method error.
-						if (answer.error) {
-							this.state('catch', `${key}:${method}:${id.uid}`);
-							this.intent('bad', `ask:${key}:${id.uid}`);
-							return this.err(answer.error, packet, reject);
-						}
-						
-						this.action('talk', `${this._events.ask}:${id.uid}`);
-						this.intent('good', `${this._events.ask}:${id.uid}`);
-						this.talk(this._events.ask, this.lib.copy(answer));
-						this.action('return', `finish:${key}:ask:${id.uid}`);
-						this.intent('good', `finish:${method}:${id.uid}`);
-						return this.finish(answer, resolve); // if:isAsk resolve the answer from the call
-					};
-
-					this._pending.add(pending);
-					this.once(evt, pending.handler);
-
-					// timeout so a silent Deva cannot hang the caller. 0 disables it.
-					const wait = this._config.timeout.ask;
-					if (wait > 0) {
-						pending.timer = setTimeout(() => {
-							if (!this._active) return; // shutdown already cleaned up.
-							release();
-							this.state('abort', `${key}:${method}:${id.uid}`);
-							this.intent('bad', `ask:${key}:${id.uid}`);
-							return resolve(this._messages.asktimeout);
-						}, wait);
-					}
-						
-					// talk returns false when nobody is listening so fail fast instead of waiting.
-					const heard = this.talk(`${key}:ask`, this.lib.copy(packet));
-					if (!heard) {
-						release();
-						this.state('invalid', `${key}:${method}:${id.uid}`);
-						this.intent('bad', `ask:${key}:${id.uid}`);
-						return resolve(this._messages.noask);
-					}
-				}
-				else { // else: answer the question locally
-					this.state('answer', `${method}:${id.uid}`); //set the answer state to the method
-					this.action('return', `${method}:answer:${id.uid}`); //set the answer state to the method
-					this.intent('good', `${method}:answer:${id.uid}`); //set the answer state to the method
-					return this.answer(packet, resolve, reject);
-				}
+			if (isAsk) { // determine if hte question isAsk
+				// if:isAsk split the agent key and remove first command character
+				key = t_split[0].substring(1);
+				//if:isAsk use text split index 1 as the parameter block
+				params = t_split[1] ? t_split[1].split(':') : false;
+				method = params[0]; // the method to check is then params index 0
+				text = t_split.slice(2).join(' ').trim(); // rejoin the text with space
+				this.state('ask', `${key}:${method}:${id.uid}`);
 			}
-			catch(e) {
-				this.state('catch', `${method}:${id.uid}`);
-				this.intent('bad', `${method}:${id.uid}`); //set the answer state to the method
-				return this.err(e, packet, reject); // if a overall error happens this witll call this.err
+			else if (isCmd) { // determine if the question is a command
+				//if:isCmd use text split index 1 as the parameter block
+				params = t_split[0] ? t_split[0].split(':') : false;
+				method = t_split[0].split(':')[0].substring(1); // if:isCmd use the 0 index as the command
+				text = t_split.slice(1).join(' ').trim(); // if:isCmd rejoin the string on the space after removing first index
+				this.state('cmd', `${method}:${id.uid}`); // set the state to cmd.
 			}
+
+			const agent = this.agent(); // set the agent for the packet.
+			const client = this.client(); // set the client for the packet.
+			
+			this.state('set', `${method}:q:${id.uid}`);
+			packet.q = { // build packet.q container
+				id: this.uid(), // set the transport id for the question.
+				agent, // set the agent
+				client, // set the client
+				meta: { // build the meta container
+					key, // set the key variable
+					method, // set method to track function use
+					params, // set any params that are associated
+					isAsk, // set if is an ask type
+					isCmd, // set if is a cmd type
+				},
+				text, // set the text for the packet.
+				data, // set the data object
+				created: Date.now(), // timestamp the question
+			}
+
+			// stamp the question
+			packet.q = this._stamp(packet.q, method, id.uid);
+			
+			// insert the start and begin lifecycle events here in the question.
+			return this.begin(packet,resolve,reject);				
 		});
 	}
 
@@ -952,7 +873,7 @@ class Deva {
 				this.action('return', `${key}:${method}:finish:${id.uid}`); // set the state resolve answer
 				this.state('valid', `${key}:${method}:finish:${id.uid}`);
 				this.intent('good', `${key}:${method}:finish:${id.uid}`);
-				return this.finish(packet, resolve); // resolve the packet to the caller.
+				return this.finish(packet, resolve, reject); // resolve the packet to the caller.
 			}).catch(err => { // catch any errors in the method
 				this.state('catch', `${key}:${method}:${id.uid}`); // set the state reject answer
 				this.intent('bad', `${key}:${method}:${id.uid}`);
@@ -1187,12 +1108,12 @@ class Deva {
 					this.action('func', `onInit:${data.id.uid}`); // action set to onfunc
 					this.state('valid', `onInit:${data.id.uid}`); // state set to onfunc
 					this.intent('good', `onInit:${data.id.uid}`); // intent set to good
-					return this.onInit(data_stamped, resolve); // return stamped data
+					return this.onInit(data_stamped, resolve, reject); // return stamped data
 				}
 				this.action('return', `init:${data.id.uid}`); // action set to return
 				this.state('valid', `init:${data.id.uid}`); // state set to valid
 				this.intent('good', `init:${data.id.uid}`); // intent set to good
-				return this.start(data_stamped, resolve);
+				return this.start(data_stamped, resolve, reject);
 			}).catch(err => {
 				this.state('catch', `init:${data.id.uid}`); // state set to catch
 				this.intent('bad', `init:${data.id.uid}`); // intent set to bad
@@ -1203,10 +1124,11 @@ class Deva {
 
 	/**************
 	func: start
-	usage: this.start(data, resolve);
+	usage: this.start(data, resolve, reject);
 	params: data, resolve
 		- data: The data packet that is passed through the invoke chain.
 		- resolve: The Promise resolver following the data through recursion.
+		- reject: The Promise reject for error handling.
 	describe: 
 		The start() function initiates the Invoke Recursion Framework phase for the
 		current Deva context. It first checks for active runtime status, retrieves
@@ -1216,52 +1138,53 @@ class Deva {
 		sequence. This design preserves language-agnostic interoperability and 
 		deterministic state transitions across Deva systems.
 	***************/
-	start(data, resolve) {
+	start(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'start',data,resolve});                
+		return this._invoke({key:'start', data, resolve, reject});                
 	}
 
 	/**************
 	func: enter
 	params:
-		- msg: the message from the caller incase need to use in calls
+		- data: The data packet that is passed through to enter.
+		- resolve: The Promise resolve.
+		- reject: The Promise reject for error handling.
 	describe:
 		The enter function will check the active status of the Deva and set it to
-		offline or enter.
-
-		If the Deva is offline it will return the offline message.
-	usage: this.enter('msg')
+		offline or enter. If the Deva is offline it will return the offline message.
+	usage: this.enter(data, resolve, reject);
 	***************/
-	enter(data, resolve) {
+	enter(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'enter',data,resolve});                
+		return this._invoke({key:'enter', data, resolve, reject});                
 	}
 
 	/**************
 	func: done
 	params:
-	- data: the message from the caller incase need to use in calls
+		- data: The data packet that is passed through to done.
+		- resolve: The Promise resolve.
+		- reject: The Promise reject for error handling.
 	describe:
 		When the done function is triggered the system will also set the state
-		of the Deva to done.
-
-		If the deva is offline it will return the offline message.
-	usage: this.done('msg')
+		of the Deva to done. If the deva is offline it will return the offline message.
+	usage: this.done(data, resolve, reject)
 	***************/
-	done(data, resolve) {
+	done(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'done',data,resolve});    
+		return this._invoke({key:'done', data, resolve, reject});    
 	}
 
 	/**************
 	func: ready
 	params:
-	- data: the data to pass to the resolve
-	- resolve: the complete resolve to pass back
+		- data: The data packet that is passed through to done.
+		- resolve: The Promise resolve.
+		- reject: The Promise reject for error handling.
 	describe: This function is use to relay the to the ready state.
-	usage: this.ready(data, resolve)
+	usage: this.ready(data, resolve, reject)
 	***************/
-	async ready(data, resolve) {
+	async ready(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
 		const key = 'ready';
 		
@@ -1302,7 +1225,7 @@ class Deva {
 				});
 			}
 		}
-		else return this._invoke({key,data,resolve}); // else run the key invoke.
+		else return this._invoke({key, data, resolve, reject}); // else run the key invoke.
 	}
 	
 	/**************
@@ -1310,65 +1233,151 @@ class Deva {
 	params:
 	- data: the data to pass to the resolve
 	- resolve: the begin resolve to pass back
+	- reject: the begin reject to trap errors
 	describe: This function is used to relay into the begin state before the question or data.
-	usage: this.begin(data, resolve)
+	usage: this.begin(data, resolve, reject)
 	***************/
-	begin(data, resolve) {
+	begin(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'begin',data,resolve});                
+		return this._invoke({key:'begin', data, resolve, reject});                
 	}
 
 	/**************
 	func: intake
 	params:
-	- data: the data to pass to the resolve
-	- resolve: the intake resolve to pass back
+		- data: the data to pass to the resolve
+		- resolve: the begin resolve to pass back
+		- reject: the begin reject to trap errors
 	describe: This function is used to relay into the intake state before the question or data.
-	usage: this.intake(data, resolve)
+	usage: this.intake(data, resolve, reject)
 	***************/
-	intake(data, resolve) {
+	intake(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'intake',data,resolve});                
+		return this._invoke({key:'intake',data,resolve, reject});                
 	}
 
 	/**************
 	func: ingest
 	params:
-	- data: the data to pass to the resolve
-	- resolve: the ingest resolve to pass back
+		- data: the data to pass to the resolve
+		- resolve: the begin resolve to pass back
+		- reject: the begin reject to trap errors
 	describe: This function is used to relay into the ingest state to process the question or data.
-	usage: this.ingest(data, resolve)
+	usage: this.ingest(data, resolve, reject)
 	***************/
-	ingest(data, resolve) {
+	ingest(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'ingest',data,resolve});                
+		const {id, q} = data;
+		const {key, method, isAsk, isCmd} = q.meta;
+		
+		this.state('try', `${method}:${id.uid}`); // set state to try for process. 
+		try { // try to answer the question
+			this.action('talk', `${this._events.question}:${id.uid}`);
+			this.intent('good', `${this._events.question}:${id.uid}`);
+			this.talk(this._events.question, this.lib.copy(data)); // global question event make sure to copy data.
+			
+			if (isAsk) { // isAsk check if the question isAsk and talk
+				// if: isAsk wait for the once event which is key'd to the data ID for specified responses
+				this.action('ask', `${key}:${id.uid}`);
+				this.intent('good', `ask:${key}:${id.uid}`);
+				const evt = `${key}:ask:${id.uid}`; // the once event keyed to this data.
+				const pending = {evt, handler: false, timer: false, resolve}; // tracked so shutdown can clean up.
+				
+				// single place to release the listener, the timer, and the pending record.
+				const release = () => {
+					clearTimeout(pending.timer);
+					this._pending.delete(pending);
+					if (this.events) {
+						data.a = false;
+						this.ignore(evt, pending.handler);
+						this.talk(evt, this.lib.copy(data));
+					}
+				};
+				
+				pending.handler = answer => {
+					clearTimeout(pending.timer); // an answer arrived so cancel the timeout.
+					this._pending.delete(pending);
+			
+					// the asked Deva failed so the asker handles the error like a local method error.
+					if (answer.error) {
+						this.state('catch', `${key}:${method}:${id.uid}`);
+						this.intent('bad', `ask:${key}:${id.uid}`);
+						return this.err(answer.error, data, reject);
+					}
+					
+					this.action('talk', `${this._events.ask}:${id.uid}`);
+					this.intent('good', `${this._events.ask}:${id.uid}`);
+					this.talk(this._events.ask, this.lib.copy(answer));
+					this.action('return', `finish:${key}:ask:${id.uid}`);
+					this.intent('good', `finish:${method}:${id.uid}`);
+					return this.finish(answer, resolve, reject); // if:isAsk resolve the answer from the call
+				};
+			
+				this._pending.add(pending);
+				this.once(evt, pending.handler);
+			
+				// timeout so a silent Deva cannot hang the caller. 0 disables it.
+				const wait = this._config.timeout.ask;
+				if (wait > 0) {
+					pending.timer = setTimeout(() => {
+						if (!this._active) return; // shutdown already cleaned up.
+						release();
+						this.state('abort', `${key}:${method}:${id.uid}`);
+						this.intent('bad', `ask:${key}:${id.uid}`);
+						return resolve(this._messages.asktimeout);
+					}, wait);
+				}
+					
+				// talk returns false when nobody is listening so fail fast instead of waiting.
+				const heard = this.talk(`${key}:ask`, this.lib.copy(data));
+				if (!heard) {
+					release();
+					this.state('invalid', `${key}:${method}:${id.uid}`);
+					this.intent('bad', `ask:${key}:${id.uid}`);
+					return resolve(this._messages.noask);
+				}
+			}
+			else { // else: answer the question locally
+				this.state('answer', `${method}:${id.uid}`); //set the answer state to the method
+				this.action('return', `${method}:answer:${id.uid}`); //set the answer state to the method
+				this.intent('good', `${method}:answer:${id.uid}`); //set the answer state to the method
+				return this.answer(data, resolve, reject);
+			}
+		}
+		catch(e) {
+			this.state('catch', `${method}:${id.uid}`);
+			this.intent('bad', `${method}:${id.uid}`); //set the answer state to the method
+			return this.err(e, data, reject); // if a overall error happens this witll call this.err
+		}
 	}
 	
 	/**************
 	func: finish
 	params:
-	- data: the data to pass to the resolve
-	- resolve: the finish resolve to pass back
+		- data: the data to pass to the resolve
+		- resolve: the begin resolve to pass back
+		- reject: the begin reject to trap errors
 	describe: This function is used to relay into the finish state when resolving a question or data.
-	usage: this.finish(data, resolve)
+	usage: this.finish(data, resolve, reject)
 	***************/
-	finish(data, resolve) {
+	finish(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'finish',data,resolve});                
+		return this._invoke({key:'finish', data, resolve, reject});                
 	}
 
 	/**************
 	func: complete
 	params:
-	- data: the data to pass to the resolve
-	- resolve: the complete resolve to pass back
+		- data: the data to pass to the resolve
+		- resolve: the begin resolve to pass back
+		- reject: the begin reject to trap errors
 	describe: This function is use to relay into a complete state when
 						resolving a question or data.
-	usage: this.complete(data, resolve)
+	usage: this.complete(data, resolve, reject)
 	***************/
-	complete(data, resolve) {
+	complete(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'complete',data,resolve});                
+		return this._invoke({key:'complete', data, resolve, reject});                
 	}
 	
 	/**************
@@ -1427,68 +1436,73 @@ class Deva {
 
 	/**************
 	func: close
-	usage: this.close(data, resolve);
+	usage: this.close(data, resolve, reject);
 	params: data, resolve
 		- data: The data packet that is passed through the closing invoke chain.
 		- resolve: The Promise resolver following the data through recursion.
+		- reject: The Project reject for error handling.
 	describe: 
 		The close() function initiates the close aspect of the Invoke Recursion Framework.
 	***************/
-	close(data, resolve) {
+	close(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
 		const key = 'close';
 		data.key = key;
-		return this._invoke({key,data,resolve});                
+		return this._invoke({key, data, resolve, reject});                
 	}
 
 	/**************
 	func: leave
-	usage: this.leave(data, resolve);
+	usage: this.leave(data, resolve, reject);
 	params: data, resolve
 		- data: The data packet that is passed through the closing invoke chain.
 		- resolve: The Promise resolver following the data through recursion.
+		- reject: The Project reject for error handling.
 	describe: 
 		The leave() function initiates the leave aspect of the Invoke Recursion 
 		Framework.
 	***************/
-	leave(data, resolve) {
+	leave(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
 		const key = 'leave';
 		data.key = key;
-		return this._invoke({key,data,resolve});                
+		return this._invoke({key, data, resolve, reject});                
 	}
 
 	/**************
 	func: exit
-	usage: this.exit(data, resolve);
+	usage: this.exit(data, resolve, reject);
 	params: data, resolve
 		- data: The data packet that is passed through the egress invoke chain.
 		- resolve: The Promise resolver following the data through recursion.
+		- reject: The Project reject for error handling.
 	describe: 
 		The exit() function initiates the exit aspect of the Invoke Recursion 
 		Framework.
 	***************/
-	exit(data, resolve) {
+	exit(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
 		const key = 'exit';
 		data.key = key;
-		return this._invoke({key,data,resolve});                
+		return this._invoke({key, data, resolve, reject});                
 	}
 
 	/**************
 	func: shutdown
+	usage: this.shutdown(data, resolve, reject);
 	params:
 		- data: the data packet passed into shutdown.
 		- resolve: the resolve function for the shutdown.
+		- reject: The Project reject for error handling.
 	describe:
 		The shutdown state function is triggered when the Deva is shutting down.
 		The return will check for a custom onShutdown function.
 	***************/
-	shutdown(data, resolve) {
+	shutdown(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
 		const key = 'shutdown';
 		data.key = key;
-		return this._invoke({key, data, resolve})
+		return this._invoke({key, data, resolve, reject})
 	}
 
 	/**************
