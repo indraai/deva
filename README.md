@@ -106,7 +106,7 @@ Three things to know from this example:
 | `modules` | Third-party modules for your own use. Build them in `onReady` and close any clients, sockets or timers in `onStop`. `stop()` clears `modules` but does not close what they hold. |
 | `events` | An existing `EventEmitter` to share. Defaults to a new one. |
 | `maxListeners` | Passed to `events.setMaxListeners`. Default `0` (unlimited). |
-| Lifecycle hooks | `onInit`, `onStart`, `onEnter`, `onDone`, `onReady`, `onFinish`, `onComplete`, `onStop`, `onClose`, `onLeave`, `onExit`, `onShutdown`, `onError`. |
+| Lifecycle hooks | `onInit`, `onStart`, `onEnter`, `onDone`, `onReady`, `onBegin`, `onIntake`, `onFinish`, `onComplete`, `onStop`, `onClose`, `onLeave`, `onExit`, `onShutdown`, `onError`. |
 
 Any other top-level option is copied onto the instance, which is how hooks like `onReady` are set. An option replaces a core method with the same name, and only `agent`, `info` and `client` are protected, so don't give an option the name of a core method such as `talk`, `stop` or `license`.
 
@@ -124,7 +124,7 @@ An option passed as `undefined` keeps its default, the same as leaving it out. `
 
 ### The invoke chain
 
-`start`, `enter`, `done`, `ready`, `finish`, `complete`, `stop`, `close`, `leave`, `exit` and `shutdown` all run through `_invoke`. Each step sets the zone, action and state to its key, writes a timestamp under that key on the data (`data.start = Date.now()` and so on), re-stamps the data, and emits its `devacore:<key>` event. Then:
+`start`, `enter`, `done`, `ready`, `begin`, `intake`, `ingest`, `finish`, `complete`, `stop`, `close`, `leave`, `exit` and `shutdown` all run through `_invoke`. Each step sets the zone, action and state to its key, writes a timestamp under that key on the data (`data.start = Date.now()` and so on), re-stamps the data, and emits its `devacore:<key>` event. Then:
 
 - if an `on<Key>` hook exists, it calls `on<Key>(data, resolve)`, and **the hook decides what happens next**: call the next step (`this.enter(data, resolve)`) or `resolve(data)`;
 - otherwise it moves on to the next step itself.
@@ -135,6 +135,9 @@ An option passed as `undefined` keeps its default, the same as leaving it out. `
 | enter | done | onEnter |
 | done | ready | onDone |
 | ready | (resolve) | onReady |
+| begin | intake | onBegin |
+| intake | ingest | onIntake |
+| ingest | (ask / answer) | — |
 | finish | complete | onFinish |
 | complete | (resolve) | onComplete |
 | stop | close | onStop |
@@ -145,7 +148,7 @@ An option passed as `undefined` keeps its default, the same as leaving it out. `
 
 `ready` also stores sha256 hashes of `vars`, `utils`, `listeners`, `modules`, `func` and `methods` in `config.hash[agent.key]`, and `init`s each child Deva in `devas`.
 
-`finish` and `complete` wrap every answer (see [Messaging](#messaging)).
+`begin`, `intake` and `ingest` run before every question is dispatched, and `finish` and `complete` wrap every answer (see [Messaging](#messaging)).
 
 ### Shutdown: `stop()`
 
@@ -187,14 +190,14 @@ Tested: a parent Deva with `devas: {helper}` asked `#helper shout hi there` and 
 A packet resolved from `question()` looks like this (keys in order, verified):
 
 ```text
-packet: id, q, a, created, finish, complete, md5, sha256, sha512
-  q:    id, agent, client, meta{key, method, params}, text, data, created, md5, sha256, sha512
-  a:    id, agent, client, meta{key, method, params}, text, html, data, created, md5, sha256, sha512
+packet: id, q, a, created, begin, intake, ingest, finish, complete, md5, sha256, sha512
+q:    id, agent, client, meta{key, method, params, isAsk, isCmd}, text, data, created, md5, sha256, sha512
+a:    id, agent, client, meta{key, method, params}, text, html, data, created, md5, sha256, sha512
 ```
 
 - `id` is a `uid()` object, not a string: `uid, time, iso, utc, date, license, fingerprint, client, agent, machine, core_hash, status, warning, notice, vectors, owner, creator, salute, copyright, md5, sha256, sha512`. Use `packet.id.uid` for the id value. `uid(true)` uses a random UUID for `uid`. The default is a time-based numeric id.
 - `agent` and `client` are copies with their own hashes.
-- `finish` and `complete` are timestamps added by those steps.
+- `begin`, `intake`, `ingest`, `finish` and `complete` are timestamps added by those steps.
 - A method's result becomes `a.text`, `a.html` and `a.data`. A plain string result fills `text`.
 
 ## Stamping and the hash tiers
@@ -241,7 +244,7 @@ The features are `init, agent, client, license, error, log, data, report, legal,
 
 All core events are listed in `_data/events.json` (25). The ones you'll usually listen to:
 
-`devacore:prompt`, `devacore:error`, `devacore:question`, `devacore:answer`, `devacore:ask`, `devacore:start`, `devacore:enter`, `devacore:done`, `devacore:ready`, `devacore:finish`, `devacore:complete`, `devacore:stop`, `devacore:exit`, `devacore:shutdown`, `devacore:context`, `devacore:feature`, `devacore:zone`, `devacore:action`, `devacore:state`, `devacore:intent`, `devacore:belief`, `devacore:load`, `devacore:unload`.
+`devacore:prompt`, `devacore:error`, `devacore:question`, `devacore:answer`, `devacore:ask`, `devacore:start`, `devacore:enter`, `devacore:done`, `devacore:ready`, `devacore:finish`, `devacore:complete`, `devacore:stop`, `devacore:exit`, `devacore:shutdown`, `devacore:context`, `devacore:feature`, `devacore:zone`, `devacore:action`, `devacore:state`, `devacore:intent`, `devacore:belief`, `devacore:load`, `devacore:unload`, `devacore:begin`, `devacore:intake`, `devacore:ingest`.
 
 ## Error handling
 
@@ -325,6 +328,7 @@ This runs the assertion suite in `tests/suite/` with Node's built-in test runner
 | `08-error.test.js` | `err()` and the context lookups | 11 |
 | `09-ready-hash.test.js` | The `_binding` ready hash | 3 |
 | `10-vocabulary.test.js` | Vocabulary isolation | 1 |
+| `11-question-lifecycle.test.js` | `begin`, `intake`, `ingest`, `isAsk`/`isCmd`, and hooks | 12 |
 
 `tests/suite/_deva.js` builds a fresh test Deva from `tests/agent.json` and `tests/client.json`, and `tests/suite/help/` holds the sample `.feecting` files for the help tests. The full list with edge cases is at [deva.world/tests](https://deva.world/tests/).
 
