@@ -1270,6 +1270,14 @@ class Deva {
 		const {id, q} = data;
 		const {key, method, isAsk, isCmd} = q.meta;
 		
+		this.zone('ingest', id.uid);
+		this.action('ingest', id.uid);
+		this.state('ingest', id.uid);
+		data.ingest = Date.now(); // set the ingest time.
+		data = this._stamp(this._unstamp(data), 'ingest', id.uid); // re-stamp the data after ingest.
+		this.action('talk', `${this._events.ingest}:${id.uid}`);
+		this.talk(this._events.ingest, this.lib.copy(data));
+		
 		this.state('try', `${method}:${id.uid}`); // set state to try for process. 
 		try { // try to answer the question
 			this.action('talk', `${this._events.question}:${id.uid}`);
