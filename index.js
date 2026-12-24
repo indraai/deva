@@ -338,7 +338,7 @@ class Deva {
 	params:
 	- opts: {key, data, resolve, reject}
 	describe: The _invoke function is used for the recursion over 
-						init, start, enter, done ready, finish, complete
+						init, start, enter, done ready, finish, complete, end
 	usage: this._invoke(opts)
 	***************/
 	_invoke(opts) {

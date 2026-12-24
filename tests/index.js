@@ -197,7 +197,7 @@ const DevaTest = new Deva({
 		this.intent('good', `tests:ready`);		
 		return resolve(data);			
 	},
-	onComplete(data, resolve) {
+	onEnd(data, resolve) {
 		return resolve(data);
 	},
 	onError(err) {
