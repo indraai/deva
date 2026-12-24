@@ -101,6 +101,9 @@
 		"check": "☑️ Check",
 		"goodness": "👍 Goodness",
 		"passion": "❤️‍🔥 Passion",
-		"ignorance": "🤥 Ignorance"
+		"ignorance": "🤥 Ignorance",
+		"highet": "👆Highest",
+		"middling": "👉 Middling",
+		"lowest": "👇 Lowest"
 	}
 }

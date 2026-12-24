@@ -10,8 +10,6 @@
 		"enter": "devacore:enter",
 		"done": "devacore:done",
 		"ready": "devacore:ready",
-		"finish": "devacore:finish",
-		"complete": "devacore:complete",
 		"stop": "devacore:stop",
 		"close": "devacore:close",
 		"leave": "devacore:leave",
@@ -31,6 +29,9 @@
 		"unload": "devacore:unload",
 		"begin": "devacore:begin",
 		"intake": "devacore:intake",
-		"ingest": "devacore:ingest"
+		"ingest": "devacore:ingest",
+		"finish": "devacore:finish",
+		"complete": "devacore:complete",
+		"end": "devacore:end"
 	}
 }

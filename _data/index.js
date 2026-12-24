@@ -153,10 +153,16 @@ export default {
 		},
 		complete: {
 			prev_key: 'finish',
-			next_key: false,
+			next_key: 'end',
 			onfunc: 'onComplete',
 			clear: false,
-		}
+		},
+		end: {
+			prev_key: 'complete',
+			next_key: false,
+			onfunc: 'onEnd',
+			clear: false,
+		},		
 	},
 	context: false,
 	events: events.DATA,

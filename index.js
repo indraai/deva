@@ -1389,6 +1389,21 @@ class Deva {
 	}
 	
 	/**************
+	func: end
+	params:
+		- data: the data to pass to the resolve
+		- resolve: the begin resolve to pass back
+		- reject: the begin reject to trap errors
+	describe: This function is use to relay into a end state when
+						resolving a question or data.
+	usage: this.end(data, resolve, reject)
+	***************/
+	end(data, resolve, reject) {
+		if (!this._active) return resolve(this._messages.offline);
+		return this._invoke({key:'end', data, resolve, reject});                
+	}
+	
+	/**************
 	func: stop
 	usage: this.stop();
 	params: none

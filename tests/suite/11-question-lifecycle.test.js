@@ -10,7 +10,7 @@ import {createHash} from 'node:crypto';
 import {build, client, agent} from './_deva.js';
 
 const TIERS = ['md5', 'sha256', 'sha512'];
-const CHAIN = ['begin', 'intake', 'ingest', 'question', 'finish', 'complete'];
+const CHAIN = ['begin', 'intake', 'ingest', 'question', 'finish', 'complete', 'end'];
 const STEPS = ['begin', 'intake', 'ingest'];
 const fresh = () => structuredClone(client);
 const wait = ms => new Promise(res => setTimeout(res, ms));
@@ -82,7 +82,7 @@ test.describe('after init', () => {
 	test.before(async () => { await deva.init(fresh()); });
 	test.after(async () => { await deva.stop(); });
 
-	test('a question announces begin, intake, ingest, question, finish and complete in order', async () => {
+	test('a question announces begin, intake, ingest, question, finish, complete, and end in order', async () => {
 		for (const key of CHAIN) assert.equal(deva._events[key], `devacore:${key}`, key);
 		const bus = listen(deva, CHAIN);
 		try {
@@ -264,7 +264,7 @@ async function denies(hookName, next, heard) {
 		},
 	});
 	await deva.init(fresh());
-	const bus = listen(deva, ['begin', 'intake', 'ingest', 'question', 'answer', 'finish', 'complete']);
+	const bus = listen(deva, ['begin', 'intake', 'ingest', 'question', 'answer', 'finish', 'complete', 'end']);
 	const onAsk = () => { asks++; };
 	deva.events.on('helper:ask', onAsk);
 	try {
@@ -305,7 +305,7 @@ async function rejectsAt(hookName, message, heard) {
 		},
 	});
 	await deva.init(fresh());
-	const bus = listen(deva, ['begin', 'intake', 'ingest', 'question', 'answer', 'finish', 'complete']);
+	const bus = listen(deva, ['begin', 'intake', 'ingest', 'question', 'answer', 'finish', 'complete', 'end']);
 	try {
 		const raced = await Promise.race([
 			deva.question('/greet world').then(
@@ -341,7 +341,7 @@ test('a throw inside ingest rejects the question and skips the answer', async ()
 		},
 	});
 	await deva.init(fresh());
-	const bus = listen(deva, ['begin', 'intake', 'ingest', 'question', 'answer', 'finish', 'complete']);
+	const bus = listen(deva, ['begin', 'intake', 'ingest', 'question', 'answer', 'finish', 'complete', 'end']);
 	const errors = [];
 	const onError = packet => errors.push(packet);
 	const boom = () => { throw new Error('ingest rejected'); };
