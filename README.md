@@ -106,7 +106,7 @@ Three things to know from this example:
 | `modules` | Third-party modules for your own use. Build them in `onReady` and close any clients, sockets or timers in `onStop`. `stop()` clears `modules` but does not close what they hold. |
 | `events` | An existing `EventEmitter` to share. Defaults to a new one. |
 | `maxListeners` | Passed to `events.setMaxListeners`. Default `0` (unlimited). |
-| Lifecycle hooks | `onInit`, `onStart`, `onEnter`, `onDone`, `onReady`, `onBegin`, `onIntake`, `onFinish`, `onComplete`, `onEnd` `onStop`, `onClose`, `onLeave`, `onExit`, `onShutdown`, `onError`. |
+| Lifecycle hooks | `onInit`, `onStart`, `onEnter`, `onDone`, `onReady`, `onBegin`, `onIntake`, `onFinish`, `onComplete`, `onEnd`, `onStop`, `onClose`, `onLeave`, `onExit`, `onShutdown`, `onError`. |
 
 Any other top-level option is copied onto the instance, which is how hooks like `onReady` are set. An option replaces a core method with the same name, and only `agent`, `info` and `client` are protected, so don't give an option the name of a core method such as `talk`, `stop` or `license`.
 
@@ -140,7 +140,7 @@ An option passed as `undefined` keeps its default, the same as leaving it out. `
 | ingest | (ask / answer) | — |
 | finish | complete | onFinish |
 | complete | end | onComplete |
-| end | (resolve) | onEndcom |
+| end | (resolve) | onEnd |
 | stop | close | onStop |
 | close | leave | onClose |
 | leave | exit | onLeave |
@@ -243,7 +243,7 @@ The features are `init, agent, client, license, error, log, data, report, legal,
 
 ## Events
 
-All core events are listed in `_data/events.json` (28). The ones you'll usually listen to:
+All core events are listed in `_data/events.json` (29). The ones you'll usually listen to:
 
 `devacore:prompt`, `devacore:error`, `devacore:question`, `devacore:answer`, `devacore:ask`, `devacore:start`, `devacore:enter`, `devacore:done`, `devacore:ready`, `devacore:stop`, `devacore:exit`, `devacore:shutdown`, `devacore:context`, `devacore:feature`, `devacore:zone`, `devacore:action`, `devacore:state`, `devacore:intent`, `devacore:belief`, `devacore:load`, `devacore:unload`, `devacore:begin`, `devacore:intake`, `devacore:ingest`, `devacore:finish`, `devacore:complete`, `devacore:end`.
 
@@ -329,7 +329,7 @@ This runs the assertion suite in `tests/suite/` with Node's built-in test runner
 | `08-error.test.js` | `err()` and the context lookups | 11 |
 | `09-ready-hash.test.js` | The `_binding` ready hash | 3 |
 | `10-vocabulary.test.js` | Vocabulary isolation | 1 |
-| `11-question-lifecycle.test.js` | `begin`, `intake`, `ingest`, `finish`, `complete`, `end` `isAsk`/`isCmd`, and hooks | 12 |
+| `11-question-lifecycle.test.js` | `begin`, `intake`, `ingest`, `finish`, `complete`, `end` `isAsk`, `isCmd`, and hooks | 12 |
 
 `tests/suite/_deva.js` builds a fresh test Deva from `tests/agent.json` and `tests/client.json`, and `tests/suite/help/` holds the sample `.feecting` files for the help tests. The full list with edge cases is at [deva.world/tests](https://deva.world/tests/).
 
