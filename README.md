@@ -329,7 +329,7 @@ This runs the assertion suite in `tests/suite/` with Node's built-in test runner
 | `08-error.test.js` | `err()` and the context lookups | 11 |
 | `09-ready-hash.test.js` | The `_binding` ready hash | 3 |
 | `10-vocabulary.test.js` | Vocabulary isolation | 1 |
-| `11-question-lifecycle.test.js` | `begin`, `intake`, `ingest`, `finish`, `complete`, `end` `isAsk`, `isCmd`, and hooks | 12 |
+| `11-question-lifecycle.test.js` | `begin`, `intake`, `ingest`, `finish`, `complete`, `end`, `isAsk`, `isCmd`, and hooks | 12 |
 
 `tests/suite/_deva.js` builds a fresh test Deva from `tests/agent.json` and `tests/client.json`, and `tests/suite/help/` holds the sample `.feecting` files for the help tests. The full list with edge cases is at [deva.world/tests](https://deva.world/tests/).
 
