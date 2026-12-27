@@ -127,14 +127,14 @@ export default {
 				'_active': false,
 			},
 		},
-		begin: {
+		ingress: {
 			prev_key: false,
 			next_key: 'intake',
-			onfunc: 'onBegin',
+			onfunc: 'onIngress',
 			clear: false,
 		},
 		intake: {
-			prev_key: 'begin',
+			prev_key: 'ingress',
 			next_key: 'ingest',
 			onfunc: 'onIntake',
 			clear: false,
@@ -153,14 +153,14 @@ export default {
 		},
 		complete: {
 			prev_key: 'finish',
-			next_key: 'end',
+			next_key: 'egress',
 			onfunc: 'onComplete',
 			clear: false,
 		},
-		end: {
+		egress: {
 			prev_key: 'complete',
 			next_key: false,
-			onfunc: 'onEnd',
+			onfunc: 'onEgress',
 			clear: false,
 		},		
 	},

@@ -796,7 +796,7 @@ class Deva {
 			packet.q = this._stamp(packet.q, method, id.uid);
 			
 			// insert the start and begin lifecycle events here in the question.
-			return this.begin(packet,resolve,reject);				
+			return this.ingress(packet,resolve,reject);				
 		});
 	}
 
@@ -1229,25 +1229,25 @@ class Deva {
 	}
 	
 	/**************
-	func: begin
+	func: ingress
 	params:
 	- data: the data to pass to the resolve
-	- resolve: the begin resolve to pass back
-	- reject: the begin reject to trap errors
-	describe: This function is used to relay into the begin state before the question or data.
-	usage: this.begin(data, resolve, reject)
+	- resolve: the ingress resolve to pass back
+	- reject: the ingress reject to trap errors
+	describe: This function is used to relay into the ingress state before the question or data.
+	usage: this.ingress(data, resolve, reject)
 	***************/
-	begin(data, resolve, reject) {
+	ingress(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'begin', data, resolve, reject});                
+		return this._invoke({key:'ingress', data, resolve, reject});                
 	}
 
 	/**************
 	func: intake
 	params:
 		- data: the data to pass to the resolve
-		- resolve: the begin resolve to pass back
-		- reject: the begin reject to trap errors
+		- resolve: the intake resolve to pass back
+		- reject: the intake reject to trap errors
 	describe: This function is used to relay into the intake state before the question or data.
 	usage: this.intake(data, resolve, reject)
 	***************/
@@ -1260,8 +1260,8 @@ class Deva {
 	func: ingest
 	params:
 		- data: the data to pass to the resolve
-		- resolve: the begin resolve to pass back
-		- reject: the begin reject to trap errors
+		- resolve: the ingest resolve to pass back
+		- reject: the ingest reject to trap errors
 	describe: This function is used to relay into the ingest state to process the question or data.
 	usage: this.ingest(data, resolve, reject)
 	***************/
@@ -1363,8 +1363,8 @@ class Deva {
 	func: finish
 	params:
 		- data: the data to pass to the resolve
-		- resolve: the begin resolve to pass back
-		- reject: the begin reject to trap errors
+		- resolve: the finish resolve to pass back
+		- reject: the finish reject to trap errors
 	describe: This function is used to relay into the finish state when resolving a question or data.
 	usage: this.finish(data, resolve, reject)
 	***************/
@@ -1377,8 +1377,8 @@ class Deva {
 	func: complete
 	params:
 		- data: the data to pass to the resolve
-		- resolve: the begin resolve to pass back
-		- reject: the begin reject to trap errors
+		- resolve: the complete resolve to pass back
+		- reject: the complete reject to trap errors
 	describe: This function is use to relay into a complete state when
 						resolving a question or data.
 	usage: this.complete(data, resolve, reject)
@@ -1389,18 +1389,18 @@ class Deva {
 	}
 	
 	/**************
-	func: end
+	func: egress
 	params:
 		- data: the data to pass to the resolve
-		- resolve: the begin resolve to pass back
-		- reject: the begin reject to trap errors
-	describe: This function is use to relay into a end state when
+		- resolve: the egress resolve to pass back
+		- reject: the egress reject to trap errors
+	describe: This function is use to relay into a egress state when
 						resolving a question or data.
-	usage: this.end(data, resolve, reject)
+	usage: this.egress(data, resolve, reject)
 	***************/
-	end(data, resolve, reject) {
+	egress(data, resolve, reject) {
 		if (!this._active) return resolve(this._messages.offline);
-		return this._invoke({key:'end', data, resolve, reject});                
+		return this._invoke({key:'egress', data, resolve, reject});                
 	}
 	
 	/**************

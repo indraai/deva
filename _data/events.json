@@ -27,11 +27,11 @@
 		"belief": "devacore:belief",
 		"load": "devacore:load",
 		"unload": "devacore:unload",
-		"begin": "devacore:begin",
+		"ingress": "devacore:ingress",
 		"intake": "devacore:intake",
 		"ingest": "devacore:ingest",
 		"finish": "devacore:finish",
 		"complete": "devacore:complete",
-		"end": "devacore:end"
+		"egress": "devacore:egress"
 	}
 }
