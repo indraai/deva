@@ -123,7 +123,7 @@ After `init`, the Deva walks through named steps. Each step does the same things
 | intake | ingest | `onIntake` |
 | ingest | (ask / answer) | — |
 | finish | complete | `onFinish` |
-| complete | end | `onComplete` |
+| complete | egress | `onComplete` |
 | egress | (finished) | `onEgress` |
 | stop | close | `onStop` |
 | close | leave | `onClose` |
