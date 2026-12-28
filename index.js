@@ -338,7 +338,7 @@ class Deva {
 	params:
 	- opts: {key, data, resolve, reject}
 	describe: The _invoke function is used for the recursion over 
-						init, start, enter, done ready, finish, complete, end
+						init, start, enter, done, ready, ingress, intake, ingest, finish, complete, egress
 	usage: this._invoke(opts)
 	***************/
 	_invoke(opts) {
@@ -795,7 +795,7 @@ class Deva {
 			// stamp the question
 			packet.q = this._stamp(packet.q, method, id.uid);
 			
-			// insert the start and begin lifecycle events here in the question.
+			// insert the start and ingress lifecycle events here in the question.
 			return this.ingress(packet,resolve,reject);				
 		});
 	}

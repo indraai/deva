@@ -106,7 +106,7 @@ Three things to know from this example:
 | `modules` | Third-party modules for your own use. Build them in `onReady` and close any clients, sockets or timers in `onStop`. `stop()` clears `modules` but does not close what they hold. |
 | `events` | An existing `EventEmitter` to share. Defaults to a new one. |
 | `maxListeners` | Passed to `events.setMaxListeners`. Default `0` (unlimited). |
-| Lifecycle hooks | `onInit`, `onStart`, `onEnter`, `onDone`, `onReady`, `onIngress`, `onIntake`, `onFinish`, `onComplete`, `onEnd`, `onStop`, `onClose`, `onLeave`, `onExit`, `onShutdown`, `onError`. |
+| Lifecycle hooks | `onInit`, `onStart`, `onEnter`, `onDone`, `onReady`, `onIngress`, `onIntake`, `onFinish`, `onComplete`, `onEgress`, `onStop`, `onClose`, `onLeave`, `onExit`, `onShutdown`, `onError`. |
 
 Any other top-level option is copied onto the instance, which is how hooks like `onReady` are set. An option replaces a core method with the same name, and only `agent`, `info` and `client` are protected, so don't give an option the name of a core method such as `talk`, `stop` or `license`.
 
@@ -139,7 +139,7 @@ An option passed as `undefined` keeps its default, the same as leaving it out. `
 | intake | ingest | onIntake |
 | ingest | (ask / answer) | — |
 | finish | complete | onFinish |
-| complete | end | onComplete |
+| complete | egress | onComplete |
 | egress | (resolve) | onEgress |
 | stop | close | onStop |
 | close | leave | onClose |

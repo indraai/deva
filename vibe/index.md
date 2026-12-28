@@ -119,12 +119,12 @@ After `init`, the Deva walks through named steps. Each step does the same things
 | enter | done | `onEnter` |
 | done | ready | `onDone` |
 | ready | (finished) | `onReady` |
-| begin | intake | `onBegin` |
+| ingress | intake | `onIngress` |
 | intake | ingest | `onIntake` |
 | ingest | (ask / answer) | — |
 | finish | complete | `onFinish` |
 | complete | end | `onComplete` |
-| end | (finished) | `onEnd` |
+| egress | (finished) | `onEgress` |
 | stop | close | `onStop` |
 | close | leave | `onClose` |
 | leave | exit | `onLeave` |
@@ -162,7 +162,7 @@ Every logbook line is also announced (`devacore:state`, `devacore:action`, and s
 The answer to a `question()` is a **packet**, which is like a sealed envelope holding the question and the answer:
 
 ```text
-packet: id, q, a, created, begin, intake, ingest, finish, complete, end, md5, sha256, sha512
+packet: id, q, a, created, ingress, intake, ingest, finish, complete, egress, md5, sha256, sha512
 	q:    id, agent, client, meta{key, method, params, isAsk, isCmd}, text, data, created, md5, sha256, sha512
 	a:    id, agent, client, meta{key, method, params}, text, html, data, created, md5, sha256, sha512
 ```
@@ -323,7 +323,7 @@ At 1.62.92, these places in the docs don't match what the code does:
 - The README's start-up section says a license mismatch resolves with `❌ The Provided Client License Is Invalid`. The code resolves with `❌ Invalid VLA Check` (or `❌ Bad Personal VLA` when there's no VLA).
 - The README's method table says `license_check` returns "stamped approval or `false`." On failure it actually returns one of the message strings above, never `false`.
 - The README says the feature chain stores settings "for each one that the client's `features` object defines." In fact every feature is expected, and a missing one raises an error (see above).
-- The Events page says `devacore:finish`, `devacore:complete`, `devacore:end` close out a question asked of *another* Deva. They also fire for local `/command` answers.
+- The Events page says `devacore:finish`, `devacore:complete`, `devacore:egress` close out a question asked of *another* Deva. They also fire for local `/command` answers.
 
 ## Questions to ask before relying on it
 
